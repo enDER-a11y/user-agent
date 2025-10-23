@@ -31,4 +31,12 @@ class UserServiceTest {
         System.out.println(user.getId());
         Assertions.assertTrue(result);
     }
+
+//    @Test
+//    void userRegister() {
+//        long result = userService.userRegister("yupi", "", "123456");
+//        Assertions.assertEquals(-1,result);
+//        long result1 = userService.userRegister("yupi", "123456789", "123456789");
+//        Assertions.assertTrue(result1>0);
+//    }
 }

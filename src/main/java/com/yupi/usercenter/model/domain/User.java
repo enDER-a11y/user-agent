@@ -1,9 +1,7 @@
 package com.yupi.usercenter.model.domain;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
+
 import java.util.Date;
 import lombok.Data;
 
@@ -12,7 +10,7 @@ import lombok.Data;
  * @TableName user
  */
 @TableName(value ="user")
-@Data
+@Data//添加getter和setter方法
 public class User {
     /**
      * id
@@ -73,5 +71,20 @@ public class User {
     /**
      * 是否删除
      */
+    @TableLogic
     private Integer isDelete;
+
+    /**
+     * 用户角色 0 - 普通用户 1 - 管理员
+     */
+    private Integer userRole;
+
+    /**
+     * 星球编号
+     */
+    private String planetCode;
+
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
+
 }
